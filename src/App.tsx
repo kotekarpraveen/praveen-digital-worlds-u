@@ -4,12 +4,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import OrbitalScene from "./OrbitalScene";
 
 gsap.registerPlugin(ScrollTrigger);
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Menu, X } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Github, Menu, X } from "lucide-react";
 
 const projects = [
   { number: "01", name: "Teacher AI Assistant", type: "EDTECH · AI", description: "An AI-powered daily workspace for teachers, spanning lesson preparation, classroom practice, assessment, and improvement.", tags: ["React / Vite", "Node / Express", "PostgreSQL"], status: "IN DEVELOPMENT", accent: "blue", details: "The documented MVP scope includes authentication, teacher profiles, classes, AI lesson generation, worksheets, quizzes, homework, answer keys, a content library, PDF export, and basic analytics. The repository describes a React/Vite frontend, Node/Express API, Prisma data layer, PostgreSQL, and a server-side AI provider abstraction.", repoUrl: "https://github.com/kotekarpraveen/teacher-ai-assistant" },
   { number: "02", name: "Conversio", type: "SAAS · CONVERSATIONAL AI", description: "A multi-tenant conversational platform exploring how businesses and customers connect.", tags: ["MERN", "SaaS", "Integrations"], status: "PRODUCT CONCEPT", accent: "coral", details: "A product concept in the portfolio. A public repository and independently verifiable implementation details have not yet been confirmed." , repoUrl: "" },
-  { number: "03", name: "Marvelverse", type: "CREATIVE TECHNOLOGY", description: "A cinematic universe explorer built around discovery, storytelling, and rich visual worlds.", tags: ["React", "API", "Motion"], status: "BUILT", accent: "violet", details: "A portfolio working summary only. The exact public repository, implementation scope, and live project URL still need confirmation before a detailed case study is published.", repoUrl: "" },
+  { number: "03", name: "Marvelverse", type: "CREATIVE TECHNOLOGY", description: "A cinematic universe explorer built around discovery, storytelling, and rich visual worlds.", tags: ["React", "API", "Motion"], status: "STATUS TO CONFIRM", accent: "violet", details: "A portfolio working summary only. The exact public repository, implementation scope, and live project URL still need confirmation before a detailed case study is published.", repoUrl: "" },
   { number: "04", name: "AI Comic Studio", type: "GENERATIVE MEDIA", description: "An AI-first comic creation experience focused on page-by-page visual storytelling.", tags: ["AI", "Creative tools", "UX"], status: "CONCEPT", accent: "lime", details: "An early product concept. Detailed feature claims, technical architecture, and a public project link are intentionally withheld until verified.", repoUrl: "" },
 ];
 
@@ -109,8 +109,8 @@ function App() {
 
       <footer className="contact-section section-pad" id="contact">
         <p className="eyebrow">04 / HAVE SOMETHING IN MIND?</p><h2>Let’s make<br /><em>it matter.</em></h2>
-        <a className="contact-link" href="mailto:hello@praveenkotekar.dev">Start a conversation <ArrowUpRight /></a>
-        <div className="footer-bottom"><span>© 2026 PRAVEEN KOTEKAR</span><span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span><div className="socials"><a href="https://github.com/kotekarpraveen" target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a></div></div>
+        <a className="contact-link" href="https://github.com/kotekarpraveen" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight /></a>
+        <div className="footer-bottom"><span>© 2026 PRAVEEN KOTEKAR</span><span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span><div className="socials"><a href="https://github.com/kotekarpraveen" target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a></div></div>
       </footer>
     </main>
   );
