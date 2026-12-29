@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import OrbitalScene from "./OrbitalScene";
@@ -20,7 +20,7 @@ function App() {
   const [activeProject, setActiveProject] = useState(0);
   const projectTabs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const handleProjectKeys = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const handleProjectKeys = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
     if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % projects.length;
     else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index - 1 + projects.length) % projects.length;
