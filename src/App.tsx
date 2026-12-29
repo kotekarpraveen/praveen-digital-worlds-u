@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, ArrowRight, Github, Linkedin, Menu, X } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Menu, X } from "lucide-react";
 
 const projects = [
   { number: "01", name: "Teacher AI Assistant", type: "EDTECH · AI", description: "A curriculum-aware teaching companion designed to make trusted learning support more accessible.", tags: ["React", "AI", "Node.js"], status: "IN DEVELOPMENT", accent: "blue" },
