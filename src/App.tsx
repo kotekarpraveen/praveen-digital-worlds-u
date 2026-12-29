@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import OrbitalScene from "./OrbitalScene";
@@ -18,6 +18,19 @@ const capabilities = ["Full-stack product engineering", "AI-powered experiences"
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(0);
+  const projectTabs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const handleProjectKeys = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % projects.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index - 1 + projects.length) % projects.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = projects.length - 1;
+    else return;
+    event.preventDefault();
+    setActiveProject(next);
+    projectTabs.current[next]?.focus();
+  };
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -75,9 +88,9 @@ function App() {
         <div className="section-heading"><div><p className="eyebrow">01 / SELECTED WORLDS</p><h2>Things I’m<br /><em>bringing to life.</em></h2></div><p className="section-aside">A collection of experiments, products, and ideas at the intersection of engineering and imagination.</p></div>
         <div className="project-layout">
           <div className="project-list" role="tablist" aria-label="Selected projects">
-            {projects.map((project, index) => <button className={activeProject === index ? "project-tab active" : "project-tab"} key={project.number} onClick={() => setActiveProject(index)} role="tab" aria-selected={activeProject === index} aria-controls="project-detail"><span className="project-number">{project.number}</span><span className="project-name">{project.name}</span><ArrowUpRight className="project-arrow" /></button>)}
+            {projects.map((project, index) => <button ref={(node) => { projectTabs.current[index] = node; }} className={activeProject === index ? "project-tab active" : "project-tab"} key={project.number} onClick={() => setActiveProject(index)} onKeyDown={(event) => handleProjectKeys(event, index)} role="tab" id={`project-tab-${project.number}`} tabIndex={activeProject === index ? 0 : -1} aria-selected={activeProject === index} aria-controls="project-detail"><span className="project-number">{project.number}</span><span className="project-name">{project.name}</span><ArrowUpRight className="project-arrow" /></button>)}
           </div>
-          <article className={"project-detail " + projects[activeProject].accent} id="project-detail" role="tabpanel">
+          <article key={projects[activeProject].number} className={"project-detail " + projects[activeProject].accent} id="project-detail" role="tabpanel" aria-labelledby={`project-tab-${projects[activeProject].number}`} tabIndex={0}>
             <div className="project-visual" aria-hidden="true"><div className="visual-orbit" /><div className="visual-core"><span>{projects[activeProject].number}</span></div><div className="visual-line line-a" /><div className="visual-line line-b" /><span className="visual-coordinate">PK / 0{activeProject + 1}</span></div>
             <div className="project-info"><div className="project-info-top"><span>{projects[activeProject].type}</span><span>{projects[activeProject].status}</span></div><h3>{projects[activeProject].name}</h3><p>{projects[activeProject].description}</p><div className="tag-row">{projects[activeProject].tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
           </article>
