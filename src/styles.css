@@ -30,3 +30,43 @@
 .project-source-link:hover{color:var(--coral);border-color:var(--coral)}
 .project-info{position:relative;z-index:1}
 @media(max-width:620px){.project-detail-copy{font-size:10px}.project-source-link{margin-top:14px}}
+
+
+/* Art direction: mineral / atelier palette — deliberately avoids neon-gradient defaults */
+:root{
+  color:#e9e4d8;background:#151815;
+  --paper:#e9e4d8;--muted:#a19d91;--blue:#b97858;--coral:#c16b4d;
+  --line:rgba(233,228,216,.16);
+  --mineral:#879080;--brass:#b39a6b;--oxide:#bd684a;
+}
+body{background:#151815;color:var(--paper)}
+.topbar{border-color:var(--line)}
+.wordmark span,.hero-meta b,.eyebrow-line,.intro-strip span{color:var(--oxide)}
+.hero-grid{background-image:linear-gradient(rgba(233,228,216,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(233,228,216,.025) 1px,transparent 1px)}
+h1 em,h2 em{color:var(--mineral)}
+.period{color:var(--oxide)}
+.round-link:hover{background:var(--oxide);border-color:var(--oxide);color:#151815}
+.project-tab.active .project-name{color:var(--brass)}
+.project-detail,.project-detail.coral,.project-detail.violet,.project-detail.lime{
+  background:#20251f;
+}
+.project-detail.coral{background:#29211c}
+.project-detail.violet{background:#222720}
+.project-detail.lime{background:#26271f}
+.project-detail::before{border-color:rgba(179,154,107,.18)}
+.project-detail::after{border-color:rgba(189,104,74,.12)}
+.project-detail.coral::before,.project-detail.violet::before,.project-detail.lime::before{border-color:rgba(135,144,128,.2)}
+.visual-orbit{border-color:rgba(179,154,107,.42)}
+.visual-line{background:linear-gradient(90deg,transparent,rgba(179,154,107,.45),transparent)}
+.visual-core{background:linear-gradient(145deg,#d4c9b4,#827d6c 52%,#343b31)}
+.project-source-link{border-color:rgba(179,154,107,.6);color:#e3d6bd}
+.project-source-link:hover,.nav a:hover,.contact-link:hover,.socials a:hover{color:var(--oxide)}
+.capabilities{background:#e9e4d8;color:#20231e}
+.capabilities .eyebrow-line{background:var(--oxide)}
+.capabilities h2 em,.about-content h2 em{color:#687765}
+.capability svg{color:#687765}
+.contact-section{background:#20251f}
+.contact-link{border-color:#8c8b7e}
+:focus-visible{outline-color:var(--brass)}
+::selection{background:#b97858;color:#171914}
+@media(prefers-reduced-motion:reduce){.project-detail,.visual-orbit{animation:none}}
