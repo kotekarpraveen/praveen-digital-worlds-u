@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import OrbitalScene from "./OrbitalScene";
+const OrbitalScene = lazy(() => import("./OrbitalScene"));
 
 gsap.registerPlugin(ScrollTrigger);
 import { ArrowDownRight, ArrowUpRight, Github, Menu, X } from "lucide-react";
@@ -71,7 +71,7 @@ function App() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <OrbitalScene />
+          <Suspense fallback={null}><OrbitalScene /></Suspense>
           <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
           <div className="monolith"><div className="monolith-face" /><div className="monolith-cut" /><div className="monolith-glow" /></div>
           <div className="art-cross cross-one">+</div><div className="art-cross cross-two">+</div>
