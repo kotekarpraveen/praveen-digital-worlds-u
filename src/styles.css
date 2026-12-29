@@ -23,3 +23,10 @@
 @keyframes portal-arrive{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes portal-orbit{to{transform:rotate(325deg)}}
 @media(prefers-reduced-motion:reduce){.project-detail{animation:none}.visual-orbit{animation:none}.project-detail:hover .visual-core{transform:none}}
+
+.project-detail-copy{font-size:11px;line-height:1.75;color:#a4adbb;max-width:520px;margin:16px 0 0}
+.project-source-link{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding-bottom:7px;border-bottom:1px solid rgba(166,183,255,.55);font:10px 'DM Mono',monospace;letter-spacing:.04em;color:#dce3ff;transition:color .2s,border-color .2s}
+.project-source-link svg{width:14px;height:14px}
+.project-source-link:hover{color:var(--coral);border-color:var(--coral)}
+.project-info{position:relative;z-index:1}
+@media(max-width:620px){.project-detail-copy{font-size:10px}.project-source-link{margin-top:14px}}
