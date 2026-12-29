@@ -1,0 +1,89 @@
+import { useState } from "react";
+import { ArrowDownRight, ArrowUpRight, ArrowRight, Github, Linkedin, Menu, X } from "lucide-react";
+
+const projects = [
+  { number: "01", name: "Teacher AI Assistant", type: "EDTECH · AI", description: "A curriculum-aware teaching companion designed to make trusted learning support more accessible.", tags: ["React", "AI", "Node.js"], status: "IN DEVELOPMENT", accent: "blue" },
+  { number: "02", name: "Conversio", type: "SAAS · CONVERSATIONAL AI", description: "A multi-tenant conversational platform exploring how businesses and customers connect.", tags: ["MERN", "SaaS", "Integrations"], status: "PRODUCT CONCEPT", accent: "coral" },
+  { number: "03", name: "Marvelverse", type: "CREATIVE TECHNOLOGY", description: "A cinematic universe explorer built around discovery, storytelling, and rich visual worlds.", tags: ["React", "API", "Motion"], status: "BUILT", accent: "violet" },
+  { number: "04", name: "AI Comic Studio", type: "GENERATIVE MEDIA", description: "An AI-first comic creation experience focused on page-by-page visual storytelling.", tags: ["AI", "Creative tools", "UX"], status: "CONCEPT", accent: "lime" },
+];
+
+const capabilities = ["Full-stack product engineering", "AI-powered experiences", "Frontend architecture", "Creative development", "Rapid prototyping", "Product thinking"];
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeProject, setActiveProject] = useState(0);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main>
+      <header className="topbar">
+        <a className="wordmark" href="#home" aria-label="Praveen Kotekar home">PK<span>®</span></a>
+        <span className="topbar-note">INDEPENDENT DEVELOPER <i /> INDIA</span>
+        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+          <a href="#work" onClick={closeMenu}>Selected work</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+        </nav>
+        <a className="availability" href="#contact"><span /> Available for select projects</a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-meta"><span>PORTFOLIO / 2026</span><span>BUILDING WHAT'S NEXT <b>↘</b></span></div>
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-line" /> ENGINEER · CREATOR · PROBLEM SOLVER</p>
+          <h1>Ideas into<br /><em>digital</em> worlds<span className="period">.</span></h1>
+          <div className="hero-bottom">
+            <p className="hero-intro">I’m Praveen — I design and build thoughtful digital products, AI-powered tools, and experiences that make technology feel a little more human.</p>
+            <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight /></a>
+          </div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
+          <div className="monolith"><div className="monolith-face" /><div className="monolith-cut" /><div className="monolith-glow" /></div>
+          <div className="art-cross cross-one">+</div><div className="art-cross cross-two">+</div>
+          <div className="art-label label-top">FIG. 001 / FORM STUDY</div><div className="art-label label-bottom">STRUCTURE IN MOTION — 01</div>
+        </div>
+        <div className="hero-index"><span>SCROLL TO EXPLORE</span><span>01 — 06</span></div>
+      </section>
+
+      <section className="intro-strip">
+        <p>NOT JUST WEBSITES.</p><p>NOT JUST CODE.</p><p><span>✳</span> DIGITAL EXPERIENCES WITH INTENTION.</p>
+      </section>
+
+      <section className="work-section section-pad" id="work">
+        <div className="section-heading"><div><p className="eyebrow">01 / SELECTED WORLDS</p><h2>Things I’m<br /><em>bringing to life.</em></h2></div><p className="section-aside">A collection of experiments, products, and ideas at the intersection of engineering and imagination.</p></div>
+        <div className="project-layout">
+          <div className="project-list" role="tablist" aria-label="Selected projects">
+            {projects.map((project, index) => <button className={activeProject === index ? "project-tab active" : "project-tab"} key={project.number} onClick={() => setActiveProject(index)} role="tab" aria-selected={activeProject === index} aria-controls="project-detail"><span className="project-number">{project.number}</span><span className="project-name">{project.name}</span><ArrowUpRight className="project-arrow" /></button>)}
+          </div>
+          <article className={"project-detail " + projects[activeProject].accent} id="project-detail" role="tabpanel">
+            <div className="project-visual" aria-hidden="true"><div className="visual-orbit" /><div className="visual-core"><span>{projects[activeProject].number}</span></div><div className="visual-line line-a" /><div className="visual-line line-b" /><span className="visual-coordinate">PK / 0{activeProject + 1}</span></div>
+            <div className="project-info"><div className="project-info-top"><span>{projects[activeProject].type}</span><span>{projects[activeProject].status}</span></div><h3>{projects[activeProject].name}</h3><p>{projects[activeProject].description}</p><div className="tag-row">{projects[activeProject].tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+          </article>
+        </div>
+        <p className="content-note">Project descriptions and statuses are intentionally presented as current working summaries; detailed case studies will be added after individual project facts and links are verified.</p>
+      </section>
+
+      <section className="capabilities section-pad">
+        <div className="section-heading"><div><p className="eyebrow">02 / THE TOOLKIT</p><h2>Curiosity is<br /><em>the engine.</em></h2></div><p className="section-aside">I enjoy moving between the big picture and the smallest detail — from product direction to the code that brings it to life.</p></div>
+        <div className="capability-grid">{capabilities.map((item, i) => <div className="capability" key={item}><span>0{i + 1}</span><p>{item}</p><ArrowUpRight /></div>)}</div>
+      </section>
+
+      <section className="about-section section-pad" id="about">
+        <p className="eyebrow">03 / A LITTLE ABOUT ME</p><div className="about-content"><h2>Part engineer.<br />Part <em>explorer.</em><br />Always a builder.</h2><div className="about-copy"><p>I’m interested in the space where technology, design, and real-world problems meet. My work spans web applications, AI-assisted products, and creative experiments.</p><p>I value clear thinking, useful details, and building things that earn their place in someone’s day.</p><span className="about-signature">PRAVEEN KOTEKAR <i>✳</i></span></div></div>
+      </section>
+
+      <footer className="contact-section section-pad" id="contact">
+        <p className="eyebrow">04 / HAVE SOMETHING IN MIND?</p><h2>Let’s make<br /><em>it matter.</em></h2>
+        <a className="contact-link" href="mailto:hello@praveenkotekar.dev">Start a conversation <ArrowUpRight /></a>
+        <div className="footer-bottom"><span>© 2026 PRAVEEN KOTEKAR</span><span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span><div className="socials"><a href="https://github.com/kotekarpraveen" target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a></div></div>
+      </footer>
+    </main>
+  );
+}
+
+export default App;
