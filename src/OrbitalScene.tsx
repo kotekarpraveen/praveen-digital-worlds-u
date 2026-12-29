@@ -15,13 +15,15 @@ export default function OrbitalScene() {
       element.classList.add("webgl-unavailable");
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-    renderer.setSize(element.clientWidth, element.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const initialWidth = Math.max(1, element.clientWidth);
+    const initialHeight = Math.max(1, element.clientHeight);
+    renderer.setSize(initialWidth, initialHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     element.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, element.clientWidth / element.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(34, initialWidth / initialHeight, 0.1, 100);
     camera.position.set(0, 0, 8);
     scene.add(new THREE.AmbientLight(0xb9c8ff, 1.3));
     const key = new THREE.PointLight(0x8198ff, 32, 20);
