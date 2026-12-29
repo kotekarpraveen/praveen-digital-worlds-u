@@ -19,7 +19,18 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(0);
 
-  const closeMenu = () => setMenuOpen(false);\n\n  useEffect(() => {\n    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;\n    const ctx = gsap.context(() => {\n      gsap.utils.toArray<HTMLElement>(".section-heading, .about-content, .capability").forEach((item) => {\n        gsap.fromTo(item, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "power2.out", scrollTrigger: { trigger: item, start: "top 88%", once: true } });\n      });\n      gsap.fromTo(".hero-copy", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.12 });\n    });\n    return () => ctx.revert();\n  }, []);
+  const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".section-heading, .about-content, .capability").forEach((item) => {
+        gsap.fromTo(item, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: "power2.out", scrollTrigger: { trigger: item, start: "top 88%", once: true } });
+      });
+      gsap.fromTo(".hero-copy", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.12 });
+    });
+    return () => ctx.revert();
+  }, []);
 
   return (
     <main>
@@ -46,7 +57,8 @@ function App() {
             <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight /></a>
           </div>
         </div>
-        <div className="hero-art" aria-hidden="true">\n          <OrbitalScene />
+        <div className="hero-art" aria-hidden="true">
+          <OrbitalScene />
           <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
           <div className="monolith"><div className="monolith-face" /><div className="monolith-cut" /><div className="monolith-glow" /></div>
           <div className="art-cross cross-one">+</div><div className="art-cross cross-two">+</div>
