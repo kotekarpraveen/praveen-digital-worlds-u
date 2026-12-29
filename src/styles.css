@@ -7,3 +7,19 @@
 .hero-art>.art-cross,.hero-art>.art-label{z-index:2;pointer-events:none}
 @media(max-width:620px){.orbital-canvas{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.orbital-canvas{opacity:.85}}
+
+/* Project portal transitions and spatial depth */
+.project-detail{isolation:isolate;animation:portal-arrive .62s cubic-bezier(.2,.75,.25,1) both}
+.project-detail::before,.project-detail::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(166,183,255,.12);border-radius:50%;width:360px;height:220px;left:50%;top:32%;transform:translate(-50%,-50%) rotate(-28deg)}
+.project-detail::after{width:470px;height:290px;transform:translate(-50%,-50%) rotate(34deg);border-color:rgba(255,107,74,.1)}
+.project-detail.coral::before{border-color:rgba(255,107,74,.22)}
+.project-detail.violet::before{border-color:rgba(166,145,255,.24)}
+.project-detail.lime::before{border-color:rgba(159,208,151,.22)}
+.project-visual{perspective:900px}
+.visual-core{transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .7s;filter:drop-shadow(0 22px 28px rgba(0,0,0,.28))}
+.project-detail:hover .visual-core{transform:rotateY(24deg) rotateX(-12deg) rotate(20deg) scale(1.06);filter:drop-shadow(0 28px 38px rgba(0,0,0,.42))}
+.visual-orbit{animation:portal-orbit 16s linear infinite}
+.project-tab:focus-visible{outline:2px solid var(--coral);outline-offset:-3px}
+@keyframes portal-arrive{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes portal-orbit{to{transform:rotate(325deg)}}
+@media(prefers-reduced-motion:reduce){.project-detail{animation:none}.visual-orbit{animation:none}.project-detail:hover .visual-core{transform:none}}
