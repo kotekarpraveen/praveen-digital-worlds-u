@@ -25,11 +25,11 @@ export default function OrbitalScene() {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, initialWidth / initialHeight, 0.1, 100);
     camera.position.set(0, 0, 8);
-    scene.add(new THREE.AmbientLight(0xb9c8ff, 1.3));
-    const key = new THREE.PointLight(0x8198ff, 32, 20);
+    scene.add(new THREE.AmbientLight(0xd8cbb2, 1.15));
+    const key = new THREE.PointLight(0xb39a6b, 25, 20);
     key.position.set(3, 3, 4);
     scene.add(key);
-    const rim = new THREE.PointLight(0xff765c, 18, 18);
+    const rim = new THREE.PointLight(0xbd684a, 14, 18);
     rim.position.set(-4, -2, -1);
     scene.add(rim);
 
@@ -37,7 +37,7 @@ export default function OrbitalScene() {
     scene.add(sculpture);
     const geometry = new THREE.IcosahedronGeometry(1.22, 1);
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0x8999bd, metalness: 0.78, roughness: 0.24,
+      color: 0x9a907d, metalness: 0.68, roughness: 0.34,
       clearcoat: 0.8, clearcoatRoughness: 0.18, flatShading: true,
     });
     const core = new THREE.Mesh(geometry, material);
@@ -45,20 +45,20 @@ export default function OrbitalScene() {
 
     const wire = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.29, 1),
-      new THREE.MeshBasicMaterial({ color: 0xa6b7ff, wireframe: true, transparent: true, opacity: 0.22 }),
+      new THREE.MeshBasicMaterial({ color: 0xd8cbb2, wireframe: true, transparent: true, opacity: 0.13 }),
     );
     sculpture.add(wire);
 
-    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x8298ff, transparent: true, opacity: 0.55 });
+    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xb39a6b, transparent: true, opacity: 0.38 });
     const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.006, 8, 180), ringMaterial);
     ringA.rotation.set(0.9, 0.3, -0.45);
     sculpture.add(ringA);
-    const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.004, 8, 180), new THREE.MeshBasicMaterial({ color: 0xff765c, transparent: true, opacity: 0.42 }));
+    const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.004, 8, 180), new THREE.MeshBasicMaterial({ color: 0xbd684a, transparent: true, opacity: 0.28 }));
     ringB.rotation.set(1.2, -0.55, 0.65);
     sculpture.add(ringB);
 
     const particlesGeometry = new THREE.BufferGeometry();
-    const particleCount = 180;
+    const particleCount = 64;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       const radius = 2.4 + Math.random() * 2.1;
@@ -69,7 +69,7 @@ export default function OrbitalScene() {
       positions[i * 3 + 2] = radius * Math.cos(phi);
     }
     particlesGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const particles = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ color: 0xa6b7ff, size: 0.018, transparent: true, opacity: 0.7 }));
+    const particles = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ color: 0x879080, size: 0.014, transparent: true, opacity: 0.36 }));
     scene.add(particles);
 
     const pointer = new THREE.Vector2(0, 0);
